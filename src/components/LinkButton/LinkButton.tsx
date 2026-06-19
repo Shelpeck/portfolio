@@ -1,6 +1,7 @@
 import AndroidIcon from "@/assets/icons/AndroidIcon"
 import AppleIcon from "@/assets/icons/AppleIcon"
 import WebIcon from "@/assets/icons/WebIcon"
+import { useTranslations } from "next-intl"
 import React from "react"
 
 export enum LinkButtonType {
@@ -15,13 +16,14 @@ type Props = {
 }
 
 const LinkButton = ({ variant, href }: Props) => {
+  const t = useTranslations()
   switch (variant) {
     case LinkButtonType.web:
       return (
         <a href={href} className="flex flex-row gap-2 bg-secondary w-fit px-4 py-2 rounded-2xl" target="_blank">
           <WebIcon />
           <p>
-            Visit site
+            {t('visit_site')}
           </p>
         </a>
       )

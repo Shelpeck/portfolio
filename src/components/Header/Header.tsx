@@ -21,7 +21,7 @@ const Header = () => {
         download="Yershat_Khabdrashit_CV.pdf"
         className="bg-secondary px-4 py-2 h-fit text-sm font-medium rounded-2xl cursor-pointer self-center whitespace-nowrap active:scale-95 transition-all inline-flex items-center justify-center hover:bg-secondary/90 shadow-md shadow-secondary/10"
       >
-        Download CV
+        {t('download_cv')}
       </a>
       <ul className="hidden md:flex flex-row gap-1 items-center ">
         <li className={list}><a href="https://github.com/Shelpeck" target="_blank"><GithubIcon /></a></li>
