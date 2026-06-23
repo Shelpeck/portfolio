@@ -5,11 +5,11 @@ const Experience = () => {
   const t = useTranslations("Experience");
 
   return (
-    <section className="max-w-4xl mx-auto px-4 py-12" id="Experience">
+    <section className="max-w-4xl mx-auto" id="Experience">
 
       {/* Section Header */}
       <div className="flex flex-col gap-2 mb-12">
-        <h2 className="text-4xl font-extrabold tracking-tight from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+        <h2 className="text-3xl  tracking-tight from-white via-slate-200 to-slate-400 bg-clip-text">
           {t("title")}
         </h2>
         <p className="text-slate-400 text-base">
