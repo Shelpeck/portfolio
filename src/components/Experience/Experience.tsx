@@ -1,240 +1,205 @@
 import { useTranslations } from "next-intl";
 import LinkButton, { LinkButtonType } from "../LinkButton/LinkButton";
+import RichText from "../RichText/RichText";
+import SectionHeading from "../SectionHeading/SectionHeading";
+import ProjectCard from "./ProjectCard";
+
+type ProjectKey = "twoclicks" | "supcrm" | "refreshly" | "meetmaps" | "digix";
+type OtherKey = "stock" | "qrlytics" | "lidertelecom" | "platrum" | "capsula";
+type Link = { variant: LinkButtonType; href: string };
+
+interface Project {
+  key: ProjectKey;
+  stack: string[];
+  links?: Link[];
+  /** DigiX has no project title: its bullets describe the role itself */
+  untitled?: boolean;
+  hasPeriod?: boolean;
+}
+
+interface Role {
+  key: "jaiyq" | "digix";
+  projects: Project[];
+  other?: { key: OtherKey; title: string; stack: string; links?: Link[] }[];
+}
+
+const roles: Role[] = [
+  {
+    key: "jaiyq",
+    projects: [
+      {
+        key: "twoclicks",
+        stack: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "TypeORM", "Redis", "Elasticsearch", "OpenSearch", "JWT", "Swagger", "Cloudflare R2", "Next.js", "React Native"],
+        links: [
+          { variant: LinkButtonType.web, href: "https://2clicks.ng" },
+          { variant: LinkButtonType.android, href: "https://play.google.com/store/apps/details?id=com.app2click" },
+          { variant: LinkButtonType.ios, href: "https://apps.apple.com/us/app/2clicks-nigeria/id6755455540" },
+        ],
+      },
+      {
+        key: "supcrm",
+        stack: ["Node.js", "NestJS", "Redis", "Elasticsearch", "React", "Material UI", "Vite"],
+      },
+      {
+        key: "refreshly",
+        stack: ["Node.js", "TypeScript", "NestJS", "TypeORM", "Redis", "Elasticsearch", "Socket.io", "JWT", "React Native", "Detox"],
+        links: [{ variant: LinkButtonType.android, href: "https://play.google.com/store/apps/details?id=com.refreshly&hl=en" }],
+      },
+      {
+        key: "meetmaps",
+        hasPeriod: true,
+        stack: ["Java 21", "Spring Boot 3", "Go", "Kafka", "Python", "FastAPI", "OpenCV", "Redis", "Elasticsearch", "Keycloak", "S3", "Docker", "Kubernetes", "React Native (Expo)", "TypeScript", "MapLibre"],
+      },
+    ],
+    other: [
+      { key: "stock", title: "Stock Company Platform", stack: "React · MetaMask · C#" },
+      {
+        key: "qrlytics",
+        title: "QRlytics",
+        stack: "Next.js · i18n · Payments",
+        links: [{ variant: LinkButtonType.web, href: "https://qrlytics.x2.agency/" }],
+      },
+      {
+        key: "lidertelecom",
+        title: "Lider Telecom",
+        stack: "React Native · MobX",
+        links: [
+          { variant: LinkButtonType.android, href: "https://play.google.com/store/apps/details?id=com.piconsult.lidertelecom&hl=ru" },
+          { variant: LinkButtonType.ios, href: "https://apps.apple.com/ru/app/lider-telecom/id1541143598" },
+        ],
+      },
+      {
+        key: "platrum",
+        title: "Platrum",
+        stack: "React Native · Redux · Swift · Kotlin",
+        links: [
+          { variant: LinkButtonType.android, href: "https://play.google.com/store/apps/details?id=com.platrum.platrum&hl=ru" },
+          { variant: LinkButtonType.ios, href: "https://apps.apple.com/ru/app/platrum/id1580435585" },
+        ],
+      },
+      {
+        key: "capsula",
+        title: "Capsula",
+        stack: "React Native · TypeScript · FCM",
+        links: [
+          { variant: LinkButtonType.android, href: "https://play.google.com/store/apps/details?id=com.capsula.application&hl=ru" },
+          { variant: LinkButtonType.ios, href: "https://apps.apple.com/kz/app/capsulahair-app/id1615177723" },
+        ],
+      },
+    ],
+  },
+  {
+    key: "digix",
+    projects: [
+      {
+        key: "digix",
+        untitled: true,
+        stack: ["React 17/18", "React Hook Form", "Yup", "Zustand", "TanStack Query", "AG Grid", "Material UI"],
+      },
+    ],
+  },
+];
+
+type MessageGroup = { title?: string; items: string[] };
 
 const Experience = () => {
   const t = useTranslations("Experience");
+  const tUi = useTranslations("UI");
 
   return (
-    <section className="max-w-4xl mx-auto" id="Experience">
+    <section id="Experience">
+      <SectionHeading eyebrow={tUi("career")} title={t("title")} description={t("subtitle")} />
 
-      {/* Section Header */}
-      <div className="flex flex-col gap-2 mb-12">
-        <h2 className="text-3xl font-bold tracking-tight bg-linear-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-          {t("title")}
-        </h2>
-        <p className="text-slate-400 text-base">
-          {t("subtitle")}
-        </p>
-      </div>
+      <ol className="relative flex flex-col gap-14">
+        {/* Timeline line */}
+        <span
+          aria-hidden="true"
+          className="absolute top-2 bottom-2 left-[7px] w-px bg-linear-to-b from-secondary/60 via-white/10 to-transparent"
+        />
 
-      {/* Main Vertical Timeline Wire */}
-      <div className="flex flex-col gap-12 border-l-2 border-slate-800 pl-6 md:pl-8 ml-2">
+        {roles.map((role, roleIndex) => (
+          <li key={role.key} className="relative pl-9">
+            <span
+              aria-hidden="true"
+              className={`absolute top-1.5 left-0 h-[15px] w-[15px] rounded-full border-[3px] border-primary ${
+                roleIndex === 0 ? "bg-secondary shadow-[0_0_0_4px_rgb(81_162_255/0.15)]" : "bg-slate-500"
+              }`}
+            />
 
-        {/* ==================== ROLE 1: JAIYQDEV ==================== */}
-        <div className="relative flex flex-col gap-3">
-          {/* Timeline bullet node */}
-          <div className="absolute -left-7.75 md:-left-9.75 top-1.5 w-4 h-4 rounded-full bg-indigo-500 border-4 border-slate-950" />
-
-          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2">
-            <h3 className="text-2xl font-bold text-white tracking-tight">
-              {t("roles.lead.title")}
-            </h3>
-            <span className="text-sm font-semibold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full w-fit whitespace-nowrap">
-              {t("roles.lead.date")}
-            </span>
-          </div>
-
-          <p className="text-md font-medium text-slate-300">
-            {t("roles.lead.company")} — <span className="text-slate-400 italic">{t("roles.lead.location")}</span>
-          </p>
-
-          {/* Sub-Project Card: 2Clicks */}
-          <div className="mt-4 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 md:p-6 backdrop-blur-sm">
-            <h4 className="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
-              {t("projects.twoclicks.title")}
-            </h4>
-            <div className="flex flex-row gap-2 mb-4">
-              <LinkButton variant={LinkButtonType.web} href="https://2clicks.ng" />
-              <LinkButton variant={LinkButtonType.android} href="https://play.google.com/store/apps/details?id=com.app2click" />
-              <LinkButton variant={LinkButtonType.ios} href="https://apps.apple.com/us/app/2clicks-nigeria/id6755455540" />
+            {/* Role header */}
+            <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-6">
+              <div className="flex flex-col gap-1">
+                <h3 className="text-xl font-semibold tracking-tight text-white md:text-2xl">{t(`roles.${role.key}.title`)}</h3>
+                <p className="text-[15px] text-slate-300">
+                  <span className="font-medium text-white">{t(`roles.${role.key}.company`)}</span>
+                  <span className="mx-2 text-slate-600">·</span>
+                  <span className="text-slate-400">{t(`roles.${role.key}.location`)}</span>
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-row items-center gap-2 md:flex-col md:items-end md:gap-1">
+                <span className="rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1 font-mono text-xs font-medium whitespace-nowrap text-secondary">
+                  {t(`roles.${role.key}.date`)}
+                </span>
+                <span className="text-xs text-slate-500">{t(`roles.${role.key}.duration`)}</span>
+              </div>
             </div>
-            <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed">
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet1_bold")}</strong> {t("projects.twoclicks.bullet1_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet2_bold")}</strong> {t("projects.twoclicks.bullet2_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet3_bold")}</strong> {t("projects.twoclicks.bullet3_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet4_bold")}</strong> Patched the underlying native layer of <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">react-native-fast-image</code> {t("projects.twoclicks.bullet4_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet5_bold")}</strong> {t("projects.twoclicks.bullet5_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet6_bold")}</strong> {t("projects.twoclicks.bullet6_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet7_bold")}</strong> {t("projects.twoclicks.bullet7_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.twoclicks.bullet8_bold")}</strong> {t("projects.twoclicks.bullet8_text")}
-              </li>
-            </ul>
-          </div>
 
-          {/* Sub-Project Card: ReFreshly */}
-          <div className="mt-4 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 md:p-6 backdrop-blur-sm">
-            <h4 className="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
-              {t("projects.refreshly.title")}
-            </h4>
-            <div className="flex flex-row gap-2 mb-4">
-              <LinkButton variant={LinkButtonType.android} href="https://play.google.com/store/apps/details?id=com.refreshly&hl=en" />
+            <div className="flex flex-col gap-4">
+              {role.projects.map((project) => {
+                const groups = (t.raw(`projects.${project.key}.groups`) as MessageGroup[]).map((g) => ({
+                  title: g.title,
+                  items: g.items.map((text, i) => <RichText key={i} text={text} />),
+                }));
+                const total = groups.reduce((n, g) => n + g.items.length, 0);
+                const visible = project.untitled ? total : 4;
+                return (
+                  <ProjectCard
+                    key={project.key}
+                    title={project.untitled ? undefined : t(`projects.${project.key}.title`)}
+                    role={project.untitled ? undefined : t(`projects.${project.key}.role`)}
+                    period={project.hasPeriod ? t(`projects.${project.key}.period`) : undefined}
+                    description={project.hasPeriod ? t(`projects.${project.key}.description`) : undefined}
+                    links={project.links?.map((link) => (
+                      <LinkButton key={link.href} variant={link.variant} href={link.href} />
+                    ))}
+                    stack={project.stack}
+                    groups={groups}
+                    visible={visible}
+                    showMoreLabel={tUi("show_more", { count: Math.max(total - visible, 0) })}
+                    showLessLabel={tUi("show_less")}
+                  />
+                );
+              })}
+
+              {role.other && (
+                <div className="mt-2">
+                  <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-slate-500">
+                    {tUi("other_projects")}
+                  </h4>
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {role.other.map((p) => (
+                      <li key={p.key} className="card flex flex-col gap-2 p-4">
+                        <div className="flex flex-col gap-1">
+                          <h5 className="font-semibold text-white">{p.title}</h5>
+                          <span className="font-mono text-[10.5px] text-slate-500">{p.stack}</span>
+                        </div>
+                        <p className="text-sm leading-relaxed text-slate-400">{t(`other.${p.key}`)}</p>
+                        {p.links && (
+                          <div className="mt-auto flex flex-wrap gap-2 pt-1">
+                            {p.links.map((link) => (
+                              <LinkButton key={link.href} variant={link.variant} href={link.href} />
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-            <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed">
-              <li>
-                <strong className="text-slate-200">{t("projects.refreshly.bullet1_bold")}</strong> {t("projects.refreshly.bullet1_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.refreshly.bullet2_bold")}</strong> Integrated bi-directional WebSocket pipelines using <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Socket.io</code> {t("projects.refreshly.bullet2_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.refreshly.bullet3_bold")}</strong> {t("projects.refreshly.bullet3_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.refreshly.bullet4_bold")}</strong> {t("projects.refreshly.bullet4_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.refreshly.bullet5_bold")}</strong> Implemented global-ready localization modules using <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">i18next</code> {t("projects.refreshly.bullet5_text")}
-              </li>
-            </ul>
-          </div>
-
-          {/* Sub-Project Card: QRlytics */}
-          <div className="mt-4 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 md:p-6 backdrop-blur-sm">
-            <h4 className="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
-              {t("projects.qrlytics.title")}
-            </h4>
-            <div className="flex flex-row gap-2 mb-4">
-              <LinkButton variant={LinkButtonType.web} href="https://qrlytics.x2.agency/" />
-            </div>
-            <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed">
-              <li>
-                <strong className="text-slate-200">{t("projects.qrlytics.bullet1_bold")}</strong> {t("projects.qrlytics.bullet1_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.qrlytics.bullet2_bold")}</strong> {t("projects.qrlytics.bullet2_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.qrlytics.bullet3_bold")}</strong> {t("projects.qrlytics.bullet3_text")}
-              </li>
-            </ul>
-          </div>
-
-          {/* Sub-Project Card: Lider Telecom */}
-          <div className="mt-4 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 md:p-6 backdrop-blur-sm">
-            <h4 className="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
-              {t("projects.lidertelecom.title")}
-            </h4>
-            <div className="flex flex-row gap-2 mb-4">
-              <LinkButton variant={LinkButtonType.android} href="https://play.google.com/store/apps/details?id=com.piconsult.lidertelecom&hl=ru" />
-              <LinkButton variant={LinkButtonType.ios} href="https://apps.apple.com/ru/app/lider-telecom/id1541143598" />
-            </div>
-            <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed">
-              <li>
-                <strong className="text-slate-200">{t("projects.lidertelecom.bullet1_bold")}</strong> {t("projects.lidertelecom.bullet1_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.lidertelecom.bullet2_bold")}</strong> Managed reactive application state using <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">MobX</code> {t("projects.lidertelecom.bullet2_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.lidertelecom.bullet3_bold")}</strong> {t("projects.lidertelecom.bullet3_text")}
-              </li>
-            </ul>
-          </div>
-
-          {/* Sub-Project Card: Platrum */}
-          <div className="mt-4 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 md:p-6 backdrop-blur-sm">
-            <h4 className="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
-              {t("projects.platrum.title")}
-            </h4>
-            <div className="flex flex-row gap-2 mb-4">
-              <LinkButton variant={LinkButtonType.android} href="https://play.google.com/store/apps/details?id=com.platrum.platrum&hl=ru" />
-              <LinkButton variant={LinkButtonType.ios} href="https://apps.apple.com/ru/app/platrum/id1580435585" />
-            </div>
-            <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed">
-              <li>
-                <strong className="text-slate-200">{t("projects.platrum.bullet1_bold")}</strong> {t("projects.platrum.bullet1_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.platrum.bullet2_bold")}</strong> {t("projects.platrum.bullet2_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.platrum.bullet3_bold")}</strong> {t("projects.platrum.bullet3_text")}
-              </li>
-            </ul>
-          </div>
-
-          {/* Sub-Project Card: Capsula */}
-          <div className="mt-4 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 md:p-6 backdrop-blur-sm">
-            <h4 className="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
-              {t("projects.capsula.title")}
-            </h4>
-            <div className="flex flex-row gap-2 mb-4">
-              <LinkButton variant={LinkButtonType.android} href="https://play.google.com/store/apps/details?id=com.capsula.application&hl=ru" />
-              <LinkButton variant={LinkButtonType.ios} href="https://apps.apple.com/kz/app/capsulahair-app/id1615177723" />
-            </div>
-            <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed">
-              <li>
-                <strong className="text-slate-200">{t("projects.capsula.bullet1_bold")}</strong> {t("projects.capsula.bullet1_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.capsula.bullet2_bold")}</strong> Integrated <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Firebase Cloud Messaging</code> and <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Notifee</code> {t("projects.capsula.bullet2_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.capsula.bullet3_bold")}</strong> Integrated interactive maps using <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Yandex Maps SDK</code> {t("projects.capsula.bullet3_text")}
-              </li>
-              <li>
-                <strong className="text-slate-200">{t("projects.capsula.bullet4_bold")}</strong> {t("projects.capsula.bullet4_text")}
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* ==================== ROLE 2: DIGIX ==================== */}
-        <div className="relative flex flex-col gap-3 mt-4">
-          {/* Timeline bullet node */}
-          <div className="absolute -left-7.75 md:-left-9.75 top-1.5 w-4 h-4 rounded-full bg-indigo-400 border-4 border-slate-950" />
-
-          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2">
-            <h3 className="text-2xl font-bold text-white tracking-tight">
-              {t("roles.digix.title")}
-            </h3>
-            <span className="text-sm font-semibold text-indigo-400 bg-slate-800/60 px-3 py-1 rounded-full w-fit whitespace-nowrap">
-              {t("roles.digix.date")}
-            </span>
-          </div>
-
-          <p className="text-md font-medium text-slate-300">
-            {t("roles.digix.company")} — <span className="text-slate-400 italic">{t("roles.digix.location")}</span>
-          </p>
-
-          <ul className="list-disc list-outside ml-4 flex flex-col gap-3 text-slate-400 text-sm leading-relaxed mt-2">
-            <li>
-              <strong className="text-slate-200">{t("projects.digix.bullet1_bold")}</strong> {t("projects.digix.bullet1_text")}
-            </li>
-            <li>
-              <strong className="text-slate-200">{t("projects.digix.bullet2_bold")}</strong> Built dynamic form engines using <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">React Hook Form</code> and <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Yup</code> {t("projects.digix.bullet2_text")}
-            </li>
-            <li>
-              <strong className="text-slate-200">{t("projects.digix.bullet3_bold")}</strong> Developed risk dashboard interfaces with <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Ag-Grid Enterprise</code> and <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Recharts</code> {t("projects.digix.bullet3_text")}
-            </li>
-            <li>
-              <strong className="text-slate-200">{t("projects.digix.bullet4_bold")}</strong> Optimized state management with <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Zustand</code> and <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">TanStack Query</code> {t("projects.digix.bullet4_text")}
-            </li>
-            <li>
-              <strong className="text-slate-200">{t("projects.digix.bullet5_bold")}</strong> {t("projects.digix.bullet5_text")}
-            </li>
-            <li>
-              <strong className="text-slate-200">{t("projects.digix.bullet6_bold")}</strong> Built reusable UI libraries using <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Tailwind CSS</code> and <code className="text-indigo-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">Material-UI</code> {t("projects.digix.bullet6_text")}
-            </li>
-          </ul>
-        </div>
-
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };

@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Onest } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Onest and JetBrains Mono both cover Cyrillic, including the Kazakh letters (cyrillic-ext).
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
 });
 
 export const metadata: Metadata = {
-  title: "Yershat Khabdrashit | Portfolio",
-  description: "Frontend and React Native Developer",
-
+  title: "Yershat Khabdrashit | Full-stack & Mobile Developer",
+  description:
+    "Full-stack and mobile developer from Astana: NestJS, PostgreSQL, Redis and Elasticsearch on the backend; Next.js and React Native on the client.",
   manifest: "/manifest.json",
 };
 
@@ -27,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${onest.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className={`min-h-full flex flex-col bg-primary`}>
+      <body className="min-h-full flex flex-col bg-primary font-sans">
         {children}
       </body>
     </html>

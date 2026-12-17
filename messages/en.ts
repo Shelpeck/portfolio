@@ -1,151 +1,235 @@
+// Inline markup in bullet strings: **bold** and `code` (rendered by src/components/RichText).
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
-  // header
-  technical_stack: 'Technical stack',
-  experience: 'Experience',
+  fullname: 'Yershat Khabdrashit',
   download_cv: 'Download CV',
-
   visit_site: 'Visit site',
 
-  //hero
-  hello_message: 'Hello I am',
-  fullname: 'Yershat Khabdrashit',
-  hero_description:
-    'Frontend developer passionate about building exceptional digital experiences. I specialize in creating scalable web applications with modern technologies and delivering production-ready solutions that make an impact.',
+  CV: {
+    view: 'View CV',
+    title: 'Yershat Khabdrashit · CV',
+    download: 'Download PDF',
+    open: 'Open in new tab',
+    close: 'Close',
+    fallback: "Your browser can't show the PDF here. Open it in a new tab or download it.",
+  },
+
+  nav: {
+    about: 'About',
+    skills: 'Skills',
+    experience: 'Experience',
+    education: 'Education',
+    contact: 'Contact',
+  },
+
+  Profile: {
+    position: 'Full-stack & Mobile Developer',
+    location: 'Astana, Kazakhstan',
+    relocation: 'Not relocating · open to business trips',
+    status: 'Open to new opportunities',
+    experience_label: 'Experience',
+    experience_value: '3 yrs 8 mos',
+    format_label: 'Work format',
+    format_value: 'Remote · Hybrid · On-site',
+    employment_label: 'Employment',
+    employment_value: 'Full-time · Part-time · Project work',
+    contacts: 'Contacts',
+    languages: 'Languages',
+    lang_kz: 'Kazakh',
+    lang_kz_level: 'Native',
+    lang_ru: 'Russian',
+    lang_ru_level: 'C2 · Fluent',
+    lang_en: 'English',
+    lang_en_level: 'C1 · Advanced',
+  },
+
+  About: {
+    eyebrow: 'About me',
+    title: 'I build products end to end: APIs, web and mobile.',
+    text: 'Full-stack and mobile developer with 3+ years of commercial experience. I design NestJS backends on PostgreSQL, Redis and Elasticsearch, and build web and mobile clients with Next.js and React Native, from architecture and CI/CD to store release.',
+    h1_title: 'Backend architecture',
+    h1_text: 'NestJS services from scratch: database design, query optimization, caching, search and payments.',
+    h2_title: 'Web & mobile',
+    h2_text: 'Next.js with SSR/ISR (40% faster FCP), React Native apps with push notifications, deep links and maps.',
+    h3_title: 'Team lead',
+    h3_text: 'Led a frontend team, ran code reviews and kept one code standard across the project.',
+  },
+
+  Skills: {
+    eyebrow: 'Toolkit',
+    title: 'Skills',
+    advanced: 'Advanced',
+    intermediate: 'Middle',
+    basic: 'Basic',
+    also: 'Also used in projects',
+  },
+
+  UI: {
+    show_more: 'Show {count} more',
+    show_less: 'Show less',
+    career: 'Career',
+    stack: 'Stack',
+    other_projects: 'Other projects (frontend)',
+  },
 
   Experience: {
-    title: 'Work Experience',
-    subtitle:
-      'A timeline of my professional journey, key projects, and technical achievements.',
+    title: 'Work experience',
+    subtitle: '3 years 8 months of commercial development: backend, web and mobile.',
     roles: {
-      lead: {
-        title: 'React, React Native, Next.js Developer',
+      jaiyq: {
+        title: 'Full-stack & Mobile Developer',
         company: 'JaiyqDev',
-        location: 'Uralsk, Kazakhstan',
-        date: 'Nov 2022 – Dec 2026',
+        location: 'Astana',
+        date: 'Nov 2023 – Oct 2026',
+        duration: '3 yrs',
       },
       digix: {
         title: 'React Developer',
         company: 'DigiX',
-        location: 'Astana, Kazakhstan',
-        date: 'Nov 2021 – Jun 2022',
+        location: 'Astana',
+        date: 'Nov 2022 – Jun 2023',
+        duration: '8 mos',
       },
     },
     projects: {
       twoclicks: {
         title: '2Clicks',
-        bullet1_bold: 'Lead Developer (End-to-End Design):',
-        bullet1_text:
-          'Led cross-platform development for Web, iOS, and Android, establishing the tech stack, architecture, and CI/CD pipelines from scratch.',
-        bullet2_bold: 'Architecture Migration & SEO:',
-        bullet2_text:
-          'Architected transition from legacy SPA to Next.js using SSR and ISR, improving FCP by 40% and boosting search engine rankings.',
-        bullet3_bold: 'Performance Optimization:',
-        bullet3_text:
-          'Achieved sub-second page loads and optimized Core Web Vitals via code-splitting, lazy-loading, and bundle analysis.',
-        bullet4_bold: 'Native Android Patching:',
-        bullet4_text:
-          'to fix native image degradation issues on Android, matching iOS image rendering performance.',
-        bullet5_bold: 'Third-Party Integrations:',
-        bullet5_text:
-          'Integrated Maplibre for custom maps, Paystack payment gateway, OAuth auth flows, and Meta Ad Manager API.',
-        bullet6_bold: 'API Architecture:',
-        bullet6_text:
-          'Designed resilient REST API architecture using Axios and Redux Toolkit, reducing data-fetching boilerplate by 10%.',
-        bullet7_bold: 'Advanced Interactive UI:',
-        bullet7_text:
-          'Built reusable UI component library including real-time notifications, drag-and-drop dashboards, and hardware camera integrations.',
-        bullet8_bold: 'Deep Links & Notifications:',
-        bullet8_text:
-          'Configured Firebase FCM and Notifee push notification pipelines mapped to React Navigation deep links.',
+        role: 'Lead Full-stack Developer (Backend: Node.js / NestJS)',
+        groups: [
+          {
+            title: 'Backend',
+            items: [
+              'Designed the NestJS backend architecture from scratch: modular structure, DTO validation (class-validator), unified error handling and Swagger API docs.',
+              'Designed the PostgreSQL schema: relations, integrity constraints and TypeORM migrations.',
+              'Optimized slow queries with `EXPLAIN ANALYZE`: added composite and partial indexes, removed N+1 queries in TypeORM (QueryBuilder, explicit joins).',
+              'Moved pagination of large lists from OFFSET to keyset (cursor) pagination for stable response times on deep pages.',
+              'Used PostgreSQL transactions for orders and payments to rule out race conditions and inconsistent data.',
+              'Added Redis caching (cache-aside, TTL, invalidation on change) to take load off the database on frequent requests.',
+              'Set up Redis-based rate limiting for public and auth endpoints.',
+              'Built product search on Elasticsearch / OpenSearch: mappings, Russian and English analyzers, fuzzy search, filters and facets, with index sync from PostgreSQL.',
+              'Implemented JWT authentication (access/refresh) and OAuth sign-in (Google, Apple, Facebook).',
+              'Set up image upload and storage in Cloudflare R2.',
+              'Integrated Paystack for cross-border payments (webhooks, status checks) and the Meta Ads Manager API.',
+              'Deployed self-hosted MapLibre maps instead of paid services to cut third-party API costs.',
+            ],
+          },
+          {
+            title: 'Architecture',
+            items: [
+              'Designed the architecture of the cross-platform ecosystem (Web, iOS, Android, API): modular structure, CI/CD and release process.',
+            ],
+          },
+          {
+            title: 'Web / Mobile',
+            items: [
+              'Led the SPA migration to Next.js (SSR/ISR): FCP improved by 40%, pages load in under a second.',
+              'Built push notifications (Firebase FCM + Notifee) with deep links into the active order; fixed image quality on Android by rewriting the native Java layer of `react-native-fast-image`.',
+            ],
+          },
+        ],
+      },
+      supcrm: {
+        title: 'SUP-board Rental CRM',
+        role: 'Team Lead / Full-stack Developer',
+        groups: [
+          {
+            items: [
+              'Built the CRM backend on NestJS: rentals and bookings, user roles, REST API for the admin and customer panels.',
+              'Set up Redis caching for frequent requests and catalog search on Elasticsearch.',
+              'Led the frontend team, ran code reviews and kept one code standard.',
+              'Built the admin and customer panels with React + Material UI.',
+            ],
+          },
+        ],
       },
       refreshly: {
         title: 'ReFreshly',
-        bullet1_bold: 'Lead Mobile Developer (React Native):',
-        bullet1_text:
-          'Spearheaded Android app development from concept to deployment with pixel-perfect UI and scalable architecture.',
-        bullet2_bold: 'Real-Time WebSocket Pipelines:',
-        bullet2_text: 'for instant order status updates in real-time.',
-        bullet3_bold: 'Quality Assurance & Testing:',
-        bullet3_text:
-          'Wrote comprehensive E2E testing suites using Detox framework, significantly boosting release stability.',
-        bullet4_bold: 'Ecosystem Integrations:',
-        bullet4_text:
-          'Implemented Google Maps SDK, OAuth login (Apple/Google), and TipTopPay acquiring for secure mobile payments.',
-        bullet5_bold: 'Localization & UX:',
-        bullet5_text:
-          'for full multi-language support without compromising precision UI layouts.',
+        role: 'Lead Full-stack Developer',
+        groups: [
+          {
+            items: [
+              'Built a REST API on NestJS + TypeORM for a food delivery service.',
+              'Implemented restaurant search on Elasticsearch with filtering and sorting.',
+              'Implemented real-time order status tracking over WebSocket (Socket.io).',
+              'Set up Redis caching and authorization via JWT and third-party providers.',
+              'Moved key business settings (such as the service fee) into configuration, so they change without a release.',
+              'Designed multilingual content storage in the database, with the language chosen on the client.',
+              'Led the Android app to release on Google Play and covered the key flows with Detox E2E tests.',
+            ],
+          },
+        ],
       },
-      qrlytics: {
-        title: 'QRlytics',
-        bullet1_bold: 'Dynamic QR Engine:',
-        bullet1_text:
-          'Developed Next.js workflows for real-time creation, vector customization, and visual styling of dynamic QR codes.',
-        bullet2_bold: 'Analytics Dashboards & Subscriptions:',
-        bullet2_text:
-          'Built high-performance scan tracking dashboards and configured tiered subscription plans to optimize conversion.',
-        bullet3_bold: 'Localization & Payments:',
-        bullet3_text:
-          'Implemented multi-language routing via next-i18n and localized multi-currency payment workflows.',
-      },
-      lidertelecom: {
-        title: 'Lider Telecom',
-        bullet1_bold: 'Legacy Code Modernization:',
-        bullet1_text:
-          'Refactored telecom application codebase from class components to modern functional components with React Hooks.',
-        bullet2_bold: 'Reactive State Management:',
-        bullet2_text:
-          'for transparent reactive state handling and eliminated redundant re-renders in personal user account modules.',
-        bullet3_bold: 'Release Engineering:',
-        bullet3_text:
-          'Managed build workflows, Target SDK configs, beta testing, and publishing pipelines for App Store & Google Play.',
-      },
-      platrum: {
-        title: 'Platrum',
-        bullet1_bold: 'Enterprise Platform Customization:',
-        bullet1_text:
-          'Adapted Mattermost white-label mobile bridge to client enterprise requirements using native Swift and Kotlin layers.',
-        bullet2_bold: 'State Synchronization & Debugging:',
-        bullet2_text:
-          'Resolved complex UI state desynchronization in real-time chat modules by refactoring Redux selectors and action dispatching.',
-        bullet3_bold: 'B2B Deployment Support:',
-        bullet3_text:
-          'Provided technical support and hotfix deployments during client onboarding, decreasing support ticket volume.',
-      },
-      capsula: {
-        title: 'Capsula',
-        bullet1_bold: 'Booking Engine Development:',
-        bullet1_text:
-          'Built a race-condition-proof online calendar booking engine and specialist catalog using strictly-typed TypeScript.',
-        bullet2_bold: 'Real-Time Chat & Push Notifications:',
-        bullet2_text: 'for foreground and background instant messaging alerts.',
-        bullet3_bold: 'Geolocation & Maps:',
-        bullet3_text:
-          'for custom map markers, coordinate clustering, and geographical viewport bounds calculations.',
-        bullet4_bold: 'UX Strategy & Product Demos:',
-        bullet4_text:
-          'Participated in interface design strategy and conducted technical product demos for key enterprise clients.',
+      meetmaps: {
+        title: 'MeetMaps',
+        role: 'Full-stack Developer',
+        period: 'Sep 2026 – present',
+        description: 'A map-based social app for meetups and events.',
+        groups: [
+          {
+            title: 'Backend',
+            items: [
+              'Built a face verification service in Python (FastAPI, OpenCV YuNet and SFace, FairFace age model): matches the profile photo with a selfie video and estimates the age group; packaged in Docker with health and readiness probes, tested with pytest.',
+              'Restricted access to the verification service so only the auth service can call it.',
+              'Added face, liveness and age checks to the auth service (Java 21, Spring Boot 3): a verification endpoint, per-user rate limiting before the request body is read, and matching of new avatars against the reference video.',
+              'Implemented envelope encryption for moderation files (face video, selfie, ID photo): each file is encrypted with its own AES-256 key before upload to S3, and the key is stored encrypted with a master key.',
+              'Built moderation endpoints in the auth and main services for reviewing verification requests, including an inter-service client and integration tests.',
+              'Added push notifications about verification results to the notification service (Go, Kafka, SQL migrations), with email fallback and retry hints.',
+              'Deployed face recognition, moderation and live verification to Kubernetes via GitOps, including secrets and a shared S3 bucket for profile photos.',
+              'Set up Redis caching, Elasticsearch search and Keycloak authentication.',
+            ],
+          },
+          {
+            title: 'Mobile / Maps',
+            items: [
+              'Built mobile app features in React Native (Expo, TypeScript): face verification with a liveness check during onboarding, limits for unverified users, 1-on-1 dates and 2-on-2 meetups, invitations and open meetups, a meetup feed and real-time location sharing.',
+              'Implemented map features on MapLibre: saved place filters, radar search with an animated map layer, Live mode, creating a meetup anywhere on the map and a gesture-driven main button for switching modes.',
+            ],
+          },
+        ],
       },
       digix: {
-        bullet1_bold: 'Business Process Automation:',
-        bullet1_text:
-          'Led development of a modular process automation platform on React 17/18, replacing slow manual workflows with interactive web apps.',
-        bullet2_bold: 'Dynamic Form Engine:',
-        bullet2_text:
-          'for HR multi-step approval workflows including offboarding, leave management, and business trip approvals.',
-        bullet3_bold: 'Risk & Audit Dashboards:',
-        bullet3_text:
-          'for rendering risk matrix grids, audit logs, and monitoring data.',
-        bullet4_bold: 'State Management & Data Flow:',
-        bullet4_text:
-          'for global state and API caching across micro-frontends, reducing HTTP request boilerplate by 25%.',
-        bullet5_bold: 'RESTful API & Multipart Data:',
-        bullet5_text:
-          'Configured Axios interceptors to seamlessly handle complex FormData uploads for expense receipts and compliance documents.',
-        bullet6_bold: 'Component Library & Accessibility:',
-        bullet6_text:
-          'adhering to design tokens and keyboard navigation accessibility standards.',
+        groups: [
+          {
+            items: [
+              '**Business process automation:** Led development of a modular process automation platform on React 17/18, replacing slow manual workflows with interactive web apps.',
+              '**Dynamic form engine:** Built dynamic form engines with `React Hook Form` and `Yup` for HR multi-step approval workflows: offboarding, leave management and business trips.',
+              '**Risk & audit dashboards:** Developed risk dashboards with `AG Grid Enterprise` and `Recharts` for risk matrix grids, audit logs and monitoring data.',
+              '**State management & data flow:** Optimized state management with `Zustand` and `TanStack Query` across micro-frontends, reducing HTTP request boilerplate by 25%.',
+              '**RESTful API & multipart data:** Configured Axios interceptors to handle FormData uploads for expense receipts and compliance documents.',
+              '**Component library & accessibility:** Built reusable UI libraries with `Tailwind CSS` and `Material UI`, following design tokens and keyboard-navigation accessibility standards.',
+            ],
+          },
+        ],
       },
     },
+    other: {
+      stock: 'React platform with MetaMask wallet integration, connected to a C# backend.',
+      qrlytics: 'Next.js builder for dynamic QR codes, an analytics dashboard and subscriptions with multi-currency payments.',
+      lidertelecom: 'Moved a telecom app from class components to hooks, with MobX state and store releases.',
+      platrum: 'Adapted a Mattermost white-label mobile app to enterprise requirements, with native Swift and Kotlin layers.',
+      capsula: 'Booking engine, specialist catalog, chat push notifications and maps in React Native.',
+    },
+  },
+
+  Education: {
+    eyebrow: 'Education',
+    title: 'Education',
+    university: 'Astana IT University (AITU)',
+    degree: "Bachelor's degree, Cybersecurity",
+    years: '2024',
+    gpa: 'GPA 3.5 / 4.0',
+    location: 'Astana, Kazakhstan',
+  },
+
+  Contact: {
+    eyebrow: 'Contact',
+    title: "Let's build something together",
+    text: 'Open to full-time, part-time and project work: remote, hybrid or on-site. Email is the fastest way to reach me.',
+    email: 'Send an email',
+    telegram: 'Message on Telegram',
+  },
+
+  Footer: {
+    built: 'Built with Next.js and Tailwind CSS',
   },
 };

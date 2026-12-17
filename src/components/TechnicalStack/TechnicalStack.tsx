@@ -1,122 +1,139 @@
-import AppStoreIcon from "@/assets/icons/AppStoreIcon";
+import AndroidIcon from "@/assets/icons/AndroidIcon";
+import AppleIcon from "@/assets/icons/AppleIcon";
 import CSSIcon from "@/assets/icons/CSSIcon";
-import FirebaseIcon from "@/assets/icons/FirebaseIcon";
 import GitIcon from "@/assets/icons/GitIcon";
-import GooglePlayIcon from "@/assets/icons/GooglePlayIcon";
-import GraphQLIcon from "@/assets/icons/GraphQL";
+import GithubIcon from "@/assets/icons/GithubIcon";
 import HtmlIcon from "@/assets/icons/HtmlIcon";
 import JavaScriptIcon from "@/assets/icons/JavaScriptIcon";
 import KotlinIcon from "@/assets/icons/KotlinIcon";
-import MobXIcon from "@/assets/icons/MobXIcon";
 import NestIcon from "@/assets/icons/NestIcon";
 import NextjsIcon from "@/assets/icons/NextjsIcon";
 import ReactIcon from "@/assets/icons/ReactIcon";
 import ReduxIcon from "@/assets/icons/ReduxIcon";
-import TailwindIcon from "@/assets/icons/TailwindIcon";
+import SocketIoIcon from "@/assets/icons/SocketIoIcon";
 import TypeScriptIcon from "@/assets/icons/TypeScriptIcon";
-import { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl";
+import { ComponentType, SVGProps } from "react";
+import SectionHeading from "../SectionHeading/SectionHeading";
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 interface TechStackItem {
   value: string;
-  icon?: React.ReactNode | null; // Defines the icon as a renderable React node
-}
-const stack: TechStackItem[] = [
-  {
-    value: 'React',
-    icon: <ReactIcon />,
-  },
-  {
-    value: 'React Native',
-    icon: <ReactIcon />,
-  },
-  {
-    value: 'Nextjs',
-    icon: <NextjsIcon />,
-  },
-  {
-    value: 'Javascript',
-    icon: <JavaScriptIcon />,
-  },
-  {
-    value: 'Typescript',
-    icon: <TypeScriptIcon />,
-  },
-  {
-    value: 'Git',
-    icon: <GitIcon />,
-  },
-  {
-    value: 'CI/CD',
-    icon: null,
-  },
-  {
-    value: 'Redux',
-    icon: <ReduxIcon />,
-  },
-  {
-    value: 'MobX',
-    icon: <MobXIcon />,
-  },
-  {
-    value: 'Tailwind',
-    icon: <TailwindIcon />,
-  },
-  {
-    value: 'HTML',
-    icon: <HtmlIcon />,
-  },
-  {
-    value: 'CSS',
-    icon: <CSSIcon />,
-  },
-  {
-    value: 'REST API',
-    icon: null,
-  },
-  {
-    value: 'WebSocket',
-    icon: null,
-  },
-  {
-    value: 'GraphQL',
-    icon: <GraphQLIcon />,
-  },
-  {
-    value: 'Kotlin',
-    icon: <KotlinIcon />,
-  },
-  {
-    value: 'Firebase',
-    icon: <FirebaseIcon />,
-  },
-  {
-    value: 'Google play',
-    icon: <GooglePlayIcon />,
-  },
-  {
-    value: 'App store',
-    icon: <AppStoreIcon />,
-  },
-  {
-    value: 'NestJs',
-    icon: <NestIcon />,
-  },
-];
-const TechnicalStack = () => {
-  const t = useTranslations()
-  return (
-    <section className="flex flex-col gap-10" id="TechnicalStack">
-      <h2 className="text-3xl">{t('technical_stack')}</h2>
-      <div className="flex flex-1 flex-row gap-y-4 gap-x-8 flex-wrap justify-center">
-        {stack.map(el => {
-          return <p key={el.value} className="flex justify-center items-center bg-primary gap-2 text-[18px]">
-            {el.icon && el.icon}
-            {el.value}
-          </p>
-        })}
-      </div>
-    </section>
-  )
+  icon?: Icon;
 }
 
-export default TechnicalStack
+interface SkillLevel {
+  key: "advanced" | "intermediate" | "basic" | "also";
+  /** Filled dots out of 3; 0 for the "also used" group */
+  dots: number;
+  items: TechStackItem[];
+}
+
+// Levels follow the hh.kz resume
+const levels: SkillLevel[] = [
+  {
+    key: "advanced",
+    dots: 3,
+    items: [
+      { value: "React", icon: ReactIcon },
+      { value: "React Native", icon: ReactIcon },
+      { value: "TypeScript", icon: TypeScriptIcon },
+      { value: "JavaScript", icon: JavaScriptIcon },
+      { value: "Next.js", icon: NextjsIcon },
+      { value: "Redux", icon: ReduxIcon },
+      { value: "REST API" },
+      { value: "PostgreSQL" },
+      { value: "HTML5", icon: HtmlIcon },
+      { value: "CSS3", icon: CSSIcon },
+    ],
+  },
+  {
+    key: "intermediate",
+    dots: 2,
+    items: [
+      { value: "Node.js" },
+      { value: "NestJS", icon: NestIcon },
+      { value: "TypeORM" },
+      { value: "SQL" },
+      { value: "Redis" },
+      { value: "Apache Kafka" },
+      { value: "Docker" },
+      { value: "Docker Compose" },
+      { value: "Git", icon: GitIcon },
+      { value: "GitHub", icon: GithubIcon },
+      { value: "SCSS" },
+      { value: "UI" },
+    ],
+  },
+  {
+    key: "basic",
+    dots: 1,
+    items: [
+      { value: "Android", icon: AndroidIcon },
+      { value: "iOS", icon: AppleIcon },
+      { value: "Kotlin", icon: KotlinIcon },
+    ],
+  },
+  {
+    key: "also",
+    dots: 0,
+    items: [
+      { value: "Elasticsearch" },
+      { value: "Socket.io", icon: SocketIoIcon },
+      { value: "Java / Spring Boot" },
+      { value: "Go" },
+      { value: "Python / FastAPI" },
+      { value: "Kubernetes" },
+      { value: "Keycloak" },
+      { value: "MapLibre" },
+      { value: "Detox" },
+    ],
+  },
+];
+
+const TechnicalStack = () => {
+  const t = useTranslations("Skills");
+
+  return (
+    <section id="TechnicalStack">
+      <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {levels.map((level) => (
+          <div key={level.key} className={`card p-5 ${level.key === "advanced" || level.key === "intermediate" ? "sm:col-span-2" : ""}`}>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h3 className="font-semibold text-white">{t(level.key)}</h3>
+              {level.dots > 0 && (
+                <span className="flex gap-1" aria-hidden="true">
+                  {[1, 2, 3].map((d) => (
+                    <span
+                      key={d}
+                      className={`h-1.5 w-5 rounded-full ${d <= level.dots ? "bg-secondary" : "bg-white/10"}`}
+                    />
+                  ))}
+                </span>
+              )}
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {level.items.map(({ value, icon: ItemIcon }) => (
+                <li
+                  key={value}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/8 bg-white/3 px-3 py-1.5 text-sm text-slate-200 transition hover:border-secondary/40 hover:bg-secondary/10"
+                >
+                  {ItemIcon ? (
+                    <ItemIcon width={15} height={15} />
+                  ) : (
+                    <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  )}
+                  {value}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default TechnicalStack;
