@@ -1,37 +1,47 @@
-import EmailIcon from "@/assets/icons/EmailIcon"
-import GithubIcon from "@/assets/icons/GithubIcon"
-import LinkedinIcon from "@/assets/icons/LinkedinIcon"
-import TelegramIcon from "@/assets/icons/TelegramIcon"
-import { useTranslations } from "next-intl"
-import ChangeLanguage from "../ChangeLanguage/ChangeLanguage"
-
-const list = "cursor-pointer"
+import { useTranslations } from "next-intl";
+import ChangeLanguage from "../ChangeLanguage/ChangeLanguage";
+import CVViewer from "../CVViewer/CVViewer";
 
 const Header = () => {
-  const t = useTranslations()
-  return (
-    <nav className="fixed w-full flex py-2 border-b-gray-400 border-b-2 backdrop-blur z-1000 max-w-3xl justify-between items-center gap-5 px-5 md:px-0">
-      <p className="text-2xl text-center">Yershat<br /> Khabdrashit</p>
-      <ul className="hidden md:flex flex-1 flex-row gap-4 items-center justify-end">
-        <li className={list}><a href="#TechnicalStack">{t('technical_stack')}</a></li>
-        <li className={list}><a href="#Experience">{t('experience')}</a></li>
-      </ul>
-      <a
-        href="/CV.pdf"
-        download="Yershat_Khabdrashit_CV.pdf"
-        className="bg-secondary px-4 py-2 h-fit text-sm font-medium rounded-2xl cursor-pointer self-center whitespace-nowrap active:scale-95 transition-all inline-flex items-center justify-center hover:bg-secondary/90 shadow-md shadow-secondary/10"
-      >
-        {t('download_cv')}
-      </a>
-      <ul className="hidden md:flex flex-row gap-1 items-center ">
-        <li className={list}><a href="https://github.com/Shelpeck" target="_blank"><GithubIcon /></a></li>
-        <li className={list}><a href="https://www.linkedin.com/in/yershat-khabdrashit/" target="_blank"><LinkedinIcon /></a></li>
-        <li className={list}><a href="https://t.me/khabdrashit" target="_blank"><TelegramIcon /></a></li>
-        <li className={list}><a href="mailto:yershhabdrashit@gmail.com" target="_blank"><EmailIcon /></a></li>
-      </ul>
-      <ChangeLanguage />
-    </nav>
-  )
-}
+  const t = useTranslations();
 
-export default Header
+  const links = [
+    { href: "#About", label: t("nav.about") },
+    { href: "#TechnicalStack", label: t("nav.skills") },
+    { href: "#Experience", label: t("nav.experience") },
+    { href: "#Education", label: t("nav.education") },
+    { href: "#Contact", label: t("nav.contact") },
+  ];
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/6 bg-primary/70 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:px-8">
+        <a href="#top" className="flex items-center gap-3" aria-label={t("fullname")}>
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-secondary to-accent text-sm font-semibold text-white">
+            YK
+          </span>
+          <span className="hidden text-[15px] font-semibold tracking-tight text-white sm:block">{t("fullname")}</span>
+        </a>
+
+        <nav className="ml-auto hidden lg:block">
+          <ul className="flex items-center gap-1 text-sm text-slate-400">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2 lg:ml-2">
+          <ChangeLanguage />
+          <CVViewer />
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
